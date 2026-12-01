@@ -64,6 +64,7 @@ void addSymbol(const char* name, int rom_addr) {
     symbolCount++;
 }
 
+// Check is the line blank
 int isBlank(const char* str) {
     while (*str != '\0')
     {
@@ -97,6 +98,7 @@ void removeComment(char *str) {
     }
 }
 
+// Remove white space at front and back
 void trimstr(char *str) {
     char *start = str;
     while ( *start == ' ' ||
@@ -216,8 +218,7 @@ void A_translate(const char *line, char *binary_out) {
     intToBinary16(n, binary_out);
 }
 
-
-
+// Add (LOOP) .etc to table
 void extractLabel(char lines[][MAX_LENGTH], int count) {
     int rom_addr = 0;
     for (int i = 0; i < count; i++)
@@ -242,6 +243,7 @@ void extractLabel(char lines[][MAX_LENGTH], int count) {
     
 }
 
+// This is those first symbol
 void initPredefinedSymbols() {
     char regName[10];
     for (int i = 0; i <= 15; i++) {
@@ -266,14 +268,24 @@ int main(int argc, char* argv[]) {
     char temp[MAX_LENGTH];
     int count = 0;
     char binary[17];
-    
-    if (argc < 2) {
-        fprintf(stderr, "%s <input_file.dat> <output_file.dat>\n", argv[0]);
+
+    const char *option = NULL;
+    const char *output_path = NULL;
+    const char *input_path = NULL;
+
+    if (argc == 4) {
+        option = argv[1];
+        output_path = argv[2];
+        input_path = argv[3];
+    } else if (argc == 3) {
+        output_path = argv[1];
+        input_path = argv[2];
+    } else {
+        fprintf(stderr, "%s <option> <output_file.dat> <intput_file.dat>\n", argv[0]);
         return 1;
     }
+
     
-    const char *input_path = argv[1];
-    const char *output_path = (argc >= 3) ? argv[2] : "outfile.dat";
     
     FILE *file = fopen(input_path, "r");
     if (file == NULL) {
@@ -298,10 +310,7 @@ int main(int argc, char* argv[]) {
     
     fclose(file);
 
-
     extractLabel(lines, count);
-
-
 
     FILE *outfile = fopen(output_path, "w");
     if (outfile == NULL) {
@@ -309,25 +318,33 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    for (int i = 0; i < count; i++) {
+    // Check if the option is -p or not
+    if (option != NULL && strcmp(option, "-p") == 0) {
+        for (int i = 0; i < count; i++)
+        {
+            fprintf(outfile, "%s\n", lines[i]);
+        }
+    } 
+    else {
+        for (int i = 0; i < count; i++) {
         if (lines[i][0] == '(') {
-            continue; // Bỏ qua dòng nhãn (LOOP), không xuất ra file .dat
+            continue; // find (LOOP) ? abort it
         } 
         else if (lines[i][0] == '@') {
             A_translate(lines[i], binary);
             fprintf(outfile, "%s\n", binary);
         } 
-        else if (C_translate(lines[i], binary)) { // Dùng else if để không chạy đè sau @
+        else if (C_translate(lines[i], binary)) {
             fprintf(outfile, "%s\n", binary);
         } 
         else {
             printf("Syntax error at line %d: %s\n", i + 1, lines[i]);
         }
+        }
     }
-    
+
     
 
     fclose(outfile);
-
     return 0;
 }

@@ -1,8 +1,6 @@
 @5
 D=A
-
 @3
-D = D + A
-
+D=D + A
 @SCREEN
 M=D
