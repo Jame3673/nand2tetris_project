@@ -1,15 +1,15 @@
 @R2
-M=0         // R2 = 0 (Tổng tích lũy ban đầu)
+M=0         // RESULT
 
-@5
+@6
 D=A
 @R1
-M=D         // R1 = 5 (Số bị nhân)
+M=D         // MULTIPLIER
 
-@5
+@2
 D=A
 @R0
-M=D         // R0 = 5 (Số lần cộng)
+M=D         // MULTIPLIED
 
 (LOOP)
     @R0
@@ -18,24 +18,21 @@ M=D         // R0 = 5 (Số lần cộng)
     D;JLE 
 
     @R2
-    D=M     // Lấy tổng hiện tại ở R2
+    D=M
     @R1
-    D=D+M   // Cộng thêm R1 (2)
+    D=D+M   // R2 = R2 + R1
     @R2
-    M=D     // Lưu lại vào R2
+    M=D     // save to R2
 
     @R0
-    M=M-1   // Giảm bộ đếm R0 đi 1
+    M=M-1   // reduce the remain number of addition
 
     @LOOP
-    0;JMP   // Quay lại kiểm tra điều kiện đầu vòng lặp
+    0;JMP   // Loop the process
 
 (END)
     @R2
     D=M
     @DISPLAY
-    M=D     // Ghi kết quả (6) ra DISPLAY
+    M=D     // Write to DISPLAY
 
-(HALT)
-    @HALT
-    0;JMP   // Khóa CPU tại chỗ

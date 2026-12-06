@@ -1,0 +1,37 @@
+@18     // a - b = result
+D=A
+@R0
+M=D     // a
+
+@2
+D=A
+@R1
+M=D     // b
+
+@0
+D=A
+@R2
+M=D     // result
+
+(LOOP)
+    @R0
+    D=M
+    @END
+    D; JLE
+
+
+    @R1
+    D=D-M
+    @R0
+    M=D
+
+    @R2
+    M=M+1
+    @LOOP
+    0;JMP
+
+(END)
+    @R2
+    D=M
+    @SCREEN
+    M=D
