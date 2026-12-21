@@ -1,12 +1,12 @@
 @R2
 M=0         // RESULT
 
-@6
+@5
 D=A
 @R1
 M=D         // MULTIPLIER
 
-@2
+@6
 D=A
 @R0
 M=D         // MULTIPLIED
