@@ -71,7 +71,25 @@ Testing
 -------
 
 To test the computer change the file name in `$readmemb("./data/<input>.dat", rom);`<br>
-Then compile and run the **run/computer.vvp**.
+Then compile and run the **run/computer.vvp**.<br>
+
+You can check the result in **data/sim_log.txt**
+
+Ex:
+```text
+Time=0 | rst=1 | pc=x | writeM=x | addrM=x | outM=xxxxxxxxxxxxxxxx
+Time=3000 | rst=1 | pc=0 | writeM=0 | addrM=x | outM=xxxxxxxxxxxxxxxx
+Time=8000 | rst=1 | pc=0 | writeM=0 | addrM=9 | outM=000000000000x00x
+Time=10000 | rst=0 | pc=0 | writeM=0 | addrM=9 | outM=000000000000x00x
+Time=13000 | rst=0 | pc=1 | writeM=0 | addrM=9 | outM=0000000000001001
+Time=18000 | rst=0 | pc=2 | writeM=0 | addrM=9 | outM=0000000000001001
+Time=23000 | rst=0 | pc=3 | writeM=0 | addrM=1 | outM=0000000000001010
+Time=28000 | rst=0 | pc=4 | writeM=0 | addrM=1 | outM=0000000000000000
+Time=33000 | rst=0 | pc=5 | writeM=1 | addrM=16384 | outM=0000000000001010
+Time=38000 | rst=0 | pc=6 | writeM=x | addrM=16384 | outM=xxxxxxxxxxxxxxxx
+```
+
+Memory address 16384 *(addrM)* is the screen memory.
 
 Assembler
 ---------
