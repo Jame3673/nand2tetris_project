@@ -65,7 +65,7 @@ You can use **make** instead with:
 make run 
 
 - compile only<br>
-make <input>.vvp 
+make %.vvp 
 
 Testing
 -------
