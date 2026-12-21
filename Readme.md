@@ -24,7 +24,7 @@ Install
 -------
 
 Most of the project written in **Verilog**, a hardware Description Language, so you need a verilog compiler.
-I prefer **Icarus verilog** because it free and easy to use.
+I prefer **Icarus Verilog** because it free and easy to use.
 
 On Windows, the easiest way is install through [MSYS2](https://www.msys2.org/).
 Open Msys2 *ucrt64* (the yellow one).
@@ -61,16 +61,16 @@ Makefile
 --------
 
 You can use **make** instead with:
-- compile the **computer.v**
+- compile the **computer.v**<br>
 make run 
 
-- compile only
+- compile only<br>
 make <input>.vvp 
 
 Testing
 -------
 
-To test the computer change the file name in `$readmemb("./data/<input>.dat", rom);`
+To test the computer change the file name in `$readmemb("./data/<input>.dat", rom);`<br>
 Then compile and run the **run/computer.vvp**.
 
 Assembler
