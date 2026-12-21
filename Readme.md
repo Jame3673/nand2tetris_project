@@ -89,7 +89,7 @@ Time=33000 | rst=0 | pc=5 | writeM=1 | addrM=16384 | outM=0000000000001010
 Time=38000 | rst=0 | pc=6 | writeM=x | addrM=16384 | outM=xxxxxxxxxxxxxxxx
 ```
 
-Memory address 16384 *(addrM)* is the screen memory.
+Memory address 16384 *(addrM)* is the screen memory and near it *outM* is the result.
 
 Assembler
 ---------
