@@ -1,11 +1,12 @@
 Note: 
 - This project is based on [The Nand2Tetris course](https://www.nand2tetris.org/).
-- Everyone are freely to use the code of project, modify or fork it.
+- Everyone are freely to use [the code](https://github.com/Jame3673/nand2tetris_project) of project, modify or fork it.
 - The project built on windows environment using Verilog and C, so we lot sure are there any problem when run on other OS.
 
 Project Files
 -------------
 
+```text
 [project]
     |-----[assembler] : writing and testing assembler
     |
@@ -17,6 +18,7 @@ Project Files
     |
     |
 The other files : code and testbench files for logic gates
+```
 
 Install
 -------
@@ -41,7 +43,7 @@ pacman -S mingw-w64-ucrt-x86_64-gtkwave
 How to use
 ----------
 
-```bash
+```powershell
 # compile
 iverilog -Wall -o <output.vvp> <input_tb.v>
 
@@ -80,8 +82,8 @@ for using it:
 
 `assembler.exe <option> <output.dat> <intput.dat>`
 
-```bash
-assembler.exe -p add.dat add.txt
+```powershell
+./assembler.exe -p add.dat add.txt
 ```
 
 Note: option -p is stand for **Pass 1** know as the pre-process before convert into binary code.
