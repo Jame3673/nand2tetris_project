@@ -62,10 +62,10 @@ Makefile
 
 You can use **make** instead with:
 - compile the **computer.v**<br>
-make run 
+`make run` 
 
 - compile only<br>
-make %.vvp 
+`make <output>.vvp` 
 
 Testing
 -------
